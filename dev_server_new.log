@@ -1,0 +1,37 @@
+
+> ai-notes@0.1.0 dev
+> next dev
+
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.29.239:3000
+- Environments: .env.local
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 4.9s
+○ Compiling / ...
+ HEAD / 200 in 6.7s (compile: 5.6s, proxy.ts: 307ms, render: 810ms)
+ HEAD /login 200 in 1183ms (compile: 755ms, proxy.ts: 25ms, render: 402ms)
+⨯ The file "./src/proxy.ts" must export a function, either as a default export or as a named "proxy" export.
+This function is what Next.js runs for every request handled by this proxy (previously called middleware).
+
+Why this happens:
+- You are migrating from `middleware` to `proxy`, but haven't updated the exported function.
+- The file exists but doesn't export a function.
+- The export is not a function (e.g., an object or constant).
+- There's a syntax error preventing the export from being recognized.
+
+To fix it:
+- Ensure this file has either a default or "proxy" function export.
+
+Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+○ Compiling proxy ...
+✓ Compiled in 5s
+✓ Compiled in 42ms
+ HEAD / 200 in 896ms (compile: 63ms, proxy.ts: 433ms, render: 399ms)
+Persisting failed: Unable to write SST file 00000144.sst
+
+Caused by:
+    No such file or directory (os error 2)
+Persisting failed: Another write batch or compaction is already active (Only a single write operations is allowed at a time)

@@ -1,4 +1,4 @@
-import { createNote } from './notes/actions'
+import { createNote } from '../notes/actions'
 
 export default async function NewNotePage() {
   await createNote()

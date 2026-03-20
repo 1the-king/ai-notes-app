@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { updateNote, deleteNote } from './actions'
+import { updateNote, deleteNote } from '../actions'
 import { ArrowLeft, Save, Trash2, Globe, Lock, Sparkles, Loader2 } from 'lucide-react'
 import Link from 'next/link'
-import { useCompletion } from 'ai/react'
+import { useCompletion } from '@ai-sdk/react'
 
 export default function NoteEditor({ note }: { note: any }) {
   const router = useRouter()
