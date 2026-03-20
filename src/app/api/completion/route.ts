@@ -10,13 +10,25 @@ const openrouter = createOpenAI({
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const { prompt }: { prompt: string } = await req.json();
+  try {
+    const { prompt }: { prompt: string } = await req.json();
 
-  const result = streamText({
-    model: openrouter('google/gemini-flash-1.5'), // You can change this to any OpenRouter model
-    system: 'You are a helpful assistant that improves notes. You make them clearer, more concise, and professional while maintaining the original meaning.',
-    prompt,
-  });
+    if (!process.env.OPENROUTER_API_KEY) {
+      throw new Error('OPENROUTER_API_KEY is not set');
+    }
 
-  return result.toTextStreamResponse();
+    const result = streamText({
+      model: openrouter('google/gemini-2.0-flash-001'), // Using a more standard OpenRouter model ID
+      system: 'You are a helpful assistant that improves notes. You make them clearer, more concise, and professional while maintaining the original meaning.',
+      prompt,
+    });
+
+    return result.toTextStreamResponse();
+  } catch (error: any) {
+    console.error('Completion error:', error);
+    return new Response(JSON.stringify({ error: error.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
 }
