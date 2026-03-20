@@ -18,15 +18,22 @@ export async function POST(req: Request) {
     }
 
     const result = streamText({
-      model: openrouter('google/gemini-2.0-flash-001'), // Using a more standard OpenRouter model ID
-      system: 'You are a helpful assistant that improves notes. You make them clearer, more concise, and professional while maintaining the original meaning.',
+      model: openrouter('google/gemini-2.0-flash-001'),
+      system: 'You are a helpful assistant that improves notes.',
       prompt,
     });
 
     return result.toTextStreamResponse();
   } catch (error: any) {
-    console.error('Completion error:', error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    console.error('API Error details:', {
+      message: error.message,
+      stack: error.stack,
+      cause: error.cause
+    });
+    return new Response(JSON.stringify({ 
+      error: 'Summarization failed',
+      details: error.message 
+    }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });
