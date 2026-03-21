@@ -8,14 +8,18 @@ import Link from 'next/link';
 export default function Home() {
   const [note, setNote] = useState('');
   
-  const { complete, completion, isLoading } = useCompletion({
+  const { complete, completion, isLoading, error } = useCompletion({
     api: '/api/completion',
   });
 
   const handleSummarize = async () => {
     if (!note) return;
-    const prompt = `Summarize the following note into 3 clear bullet points:\n\n${note}`;
-    await complete(prompt);
+    try {
+      const prompt = `Summarize the following note into 3 clear bullet points:\n\n${note}`;
+      await complete(prompt);
+    } catch (e) {
+      console.error('Summarization failed:', e);
+    }
   };
 
   return (
@@ -65,6 +69,12 @@ export default function Home() {
             </>
           )}
         </button>
+
+        {error && (
+          <div className="p-4 bg-red-900/50 border border-red-500 text-red-200 rounded-lg">
+            Summarization failed: {error.message || 'Unknown error'}
+          </div>
+        )}
 
         {completion && (
           <div className="p-6 bg-gray-800 border-l-4 border-blue-500 rounded-r-lg shadow-xl animate-in fade-in slide-in-from-top-4 duration-500">

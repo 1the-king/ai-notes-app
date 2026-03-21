@@ -14,7 +14,7 @@ export default function NoteEditor({ note }: { note: any }) {
   const [isPublic, setIsPublic] = useState(note.is_public)
   const [isSaving, setIsSaving] = useState(false)
 
-  const { complete, completion, isLoading: isAiLoading } = useCompletion({
+  const { complete, completion, isLoading: isAiLoading, error: aiError } = useCompletion({
     api: '/api/completion',
   })
 
@@ -33,9 +33,10 @@ export default function NoteEditor({ note }: { note: any }) {
 
   const handleAiImprove = async () => {
     const prompt = `Improve this note. Keep the same structure but make it clearer and more professional:\n\nTitle: ${title}\nContent: ${content}`
-    const result = await complete(prompt)
-    if (result) {
-      setContent(result)
+    try {
+      await complete(prompt)
+    } catch (e) {
+      console.error('AI Improvement failed:', e)
     }
   }
 
@@ -111,6 +112,12 @@ export default function NoteEditor({ note }: { note: any }) {
             </button>
           </div>
         </div>
+
+        {aiError && (
+          <div className="mt-4 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 rounded-xl text-sm font-medium">
+            Failed to improve note: {aiError.message}
+          </div>
+        )}
 
         {completion && (
           <div className="mt-8 p-6 bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 rounded-2xl">
